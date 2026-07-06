@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}ثبت‌نام - تسک منیجر{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card p-4">
+            <div class="text-center mb-4">
+                <i class="bi bi-person-plus text-primary" style="font-size: 3rem;"></i>
+                <h4 class="mt-2 fw-bold">ثبت‌نام</h4>
+                <p class="text-muted">یک حساب جدید بسازید</p>
+            </div>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">نام کاربری</label>
+                    <input type="text" name="username" class="form-control"
+                           placeholder="یک نام کاربری انتخاب کنید" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">رمز عبور</label>
+                    <input type="password" name="password" class="form-control"
+                           placeholder="رمز عبور" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">تکرار رمز عبور</label>
+                    <input type="password" name="confirm_password" class="form-control"
+                           placeholder="رمز را دوباره وارد کنید" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-person-check me-1"></i> ثبت‌نام
+                </button>
+            </form>
+            <hr>
+            <p class="text-center text-muted mb-0">
+                قبلاً حساب دارید؟
+                <a href="{{ url_for('login') }}">وارد شوید</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
